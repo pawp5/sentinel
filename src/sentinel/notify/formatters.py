@@ -50,7 +50,7 @@ def format_discord_payload(
         "url": event.program_url,
         "description": description,
         "color": color,
-        "footer": {"text": f"Immunefi Sentinel • {event.event_type.value} • {event.slug}"},
+        "footer": {"text": f"Sentinel • {event.platform} • {event.event_type.value} • {event.slug}"},
         "timestamp": event.created_at,
     }
 

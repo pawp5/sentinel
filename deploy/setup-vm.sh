@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Bootstrap Immunefi Sentinel on a fresh Ubuntu 22.04/24.04 Always-Free VM
+# Bootstrap Sentinel on a fresh Ubuntu 22.04/24.04 Always-Free VM
 # (Oracle Cloud VM.Standard.E2.1.Micro / Ampere A1 OR GCP e2-micro)
 #
 # Usage:
@@ -23,7 +23,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-echo "==> Bootstrapping Immunefi Sentinel in ${REPO_DIR} (mode=${MODE})"
+echo "==> Bootstrapping Sentinel in ${REPO_DIR} (mode=${MODE})"
 
 # 1. Add 1 GB swap if none exists (prevents OOM on 1 GB RAM free-tier VMs)
 if ! swapon --show | grep -q '/swapfile'; then
@@ -65,20 +65,20 @@ elif [[ "${MODE}" == "systemd" ]]; then
   if ! id -u sentinel >/dev/null 2>&1; then
     sudo useradd --system --no-create-home --shell /usr/sbin/nologin sentinel
   fi
-  sudo mkdir -p /opt/immunefi-sentinel
-  sudo cp -r "${REPO_DIR}/." /opt/immunefi-sentinel/
-  sudo chown -R sentinel:sentinel /opt/immunefi-sentinel
+  sudo mkdir -p /opt/sentinel
+  sudo cp -r "${REPO_DIR}/." /opt/sentinel/
+  sudo chown -R sentinel:sentinel /opt/sentinel
 
-  sudo -u sentinel python3 -m venv /opt/immunefi-sentinel/.venv
-  sudo -u sentinel /opt/immunefi-sentinel/.venv/bin/pip install --no-cache-dir --upgrade pip setuptools
-  sudo -u sentinel /opt/immunefi-sentinel/.venv/bin/pip install --no-cache-dir /opt/immunefi-sentinel
-  sudo -u sentinel env DATABASE_PATH=/opt/immunefi-sentinel/data/sentinel.db \
-    /opt/immunefi-sentinel/.venv/bin/sentinel seed --fast
+  sudo -u sentinel python3 -m venv /opt/sentinel/.venv
+  sudo -u sentinel /opt/sentinel/.venv/bin/pip install --no-cache-dir --upgrade pip setuptools
+  sudo -u sentinel /opt/sentinel/.venv/bin/pip install --no-cache-dir /opt/sentinel
+  sudo -u sentinel env DATABASE_PATH=/opt/sentinel/data/sentinel.db \
+    /opt/sentinel/.venv/bin/sentinel seed --fast
 
-  sudo cp "${REPO_DIR}/deploy/immunefi-sentinel.service" /etc/systemd/system/immunefi-sentinel.service
+  sudo cp "${REPO_DIR}/deploy/sentinel.service" /etc/systemd/system/sentinel.service
   sudo systemctl daemon-reload
-  sudo systemctl enable --now immunefi-sentinel
-  echo "==> Done! Check logs with: sudo journalctl -u immunefi-sentinel -f"
+  sudo systemctl enable --now sentinel
+  echo "==> Done! Check logs with: sudo journalctl -u sentinel -f"
 else
   echo "Invalid --mode '${MODE}'. Use 'systemd' or 'docker'." >&2
   exit 1

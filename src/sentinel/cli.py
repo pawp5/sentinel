@@ -169,7 +169,7 @@ def _cmd_healthcheck(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="sentinel",
-        description="Immunefi Sentinel — 3-Plane Bounty, Scope & Codebase Monitor",
+        description="Sentinel — Real-Time 3-Plane Bounty, Scope & Codebase Monitor",
     )
     parser.add_argument("--config", help="Path to config.yaml", default=None)
     parser.add_argument("-v", "--verbose", action="store_true", help="Enable debug logs")

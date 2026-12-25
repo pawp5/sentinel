@@ -46,7 +46,10 @@ def diff_programs(
 ) -> list[ChangeEvent]:
     """Compute prioritized semantic ChangeEvents between old and new ProgramSnapshots."""
     events: list[ChangeEvent] = []
-    scope_url = f"https://immunefi.com/{new.kind}/{new.slug}/scope/"
+    if new.platform == "immunefi":
+        scope_url = f"https://immunefi.com/{new.kind}/{new.slug}/scope/"
+    else:
+        scope_url = new.url
 
     # 1. Brand-new program
     if old is None:

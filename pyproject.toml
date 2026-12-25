@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "immunefi-sentinel"
+name = "sentinel"
 version = "0.1.0"
-description = "Real-time 3-plane Immunefi bug bounty, scope, and codebase monitor"
+description = "Real-time multi-plane Web3 bug bounty, scope, and codebase monitor"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

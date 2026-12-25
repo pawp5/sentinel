@@ -1,4 +1,4 @@
-"""Immunefi Sentinel: 3-plane bug bounty, scope, and codebase monitor."""
+"""Sentinel: real-time multi-plane bug bounty, scope, and codebase monitor."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-# Immunefi Sentinel configuration
+# Sentinel configuration
 
 polling:
   immunefi_interval_sec: 75

@@ -103,6 +103,7 @@ class AuditItem(BaseModel):
 
 
 class IndexEntry(BaseModel):
+    platform: str = "immunefi"
     slug: str
     project: str = ""
     kind: str = "bug-bounty"
@@ -124,6 +125,7 @@ class IndexEntry(BaseModel):
 
 
 class ProgramSnapshot(BaseModel):
+    platform: str = "immunefi"
     slug: str
     project: str
     kind: str = "bug-bounty"
@@ -194,6 +196,7 @@ class EvmTarget(BaseModel):
 
 
 class ChangeEvent(BaseModel):
+    platform: str = "immunefi"
     dedupe_key: str
     priority: Priority
     event_type: EventType

@@ -109,7 +109,7 @@ def _health_event(title: str, summary: str, fingerprint: str) -> ChangeEvent:
         priority=Priority.P2,
         event_type=EventType.SYSTEM_HEALTH,
         slug="_system",
-        project="Immunefi Sentinel",
+        project="Sentinel",
         program_url="https://immunefi.com/bug-bounty/",
         title=f"[HEALTH] {title}",
         summary=summary,
