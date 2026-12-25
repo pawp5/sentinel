@@ -1,0 +1,18 @@
+services:
+  sentinel:
+    build: .
+    container_name: immunefi-sentinel
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - DATABASE_PATH=/data/sentinel.db
+    volumes:
+      - ./data:/data
+      - ./config.yaml:/app/config.yaml:ro
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

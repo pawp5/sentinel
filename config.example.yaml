@@ -1,0 +1,45 @@
+# Immunefi Sentinel configuration
+
+polling:
+  immunefi_interval_sec: 75
+  jitter_sec: 15
+  reconcile_interval_sec: 21600
+  github_interval_sec: 600
+  github_batch_size: 30
+  evm_interval_sec: 900
+  missing_confirmations_before_remove: 2
+
+planes:
+  immunefi_rsc: true
+  github_watcher: true
+  evm_proxy_watcher: true
+
+filters:
+  # Empty list = include all program types. Default focuses on Smart Contract & Blockchain/DLT.
+  program_types:
+    - "Smart Contract"
+    - "Blockchain/DLT"
+  include_competitions: true
+  # Empty list = include all languages (e.g. ["Solidity", "Rust", "Move"])
+  languages: []
+  min_max_bounty: 0
+  # Slugs here bypass all filters and upgrade alerts to at least P1
+  watchlist_slugs: []
+  ignore_slugs: []
+
+notifications:
+  discord_role_mention_p0: ""
+  include_p3_alerts: false
+
+evm_rpcs:
+  ethereum: "https://eth.drpc.org"
+  arbitrum: "https://arb1.arbitrum.io/rpc"
+  base: "https://mainnet.base.org"
+  optimism: "https://mainnet.optimism.io"
+  polygon: "https://polygon.drpc.org"
+  bsc: "https://bsc-dataseed.binance.org"
+  avalanche: "https://api.avax.network/ext/bc/C/rpc"
+  blast: "https://rpc.blast.io"
+  scroll: "https://rpc.scroll.io"
+  linea: "https://rpc.linea.build"
+  gnosis: "https://rpc.gnosischain.com"
